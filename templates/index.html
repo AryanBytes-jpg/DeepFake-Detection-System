@@ -1,28 +1,214 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Deepfake Detection</title>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Deepfake Detection AI</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial;
+        }
+
+        body{
+
+            height:100vh;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+            background:
+            linear-gradient(
+            135deg,
+            #0f172a,
+            #1e293b,
+            #111827);
+
+            overflow:hidden;
+        }
+
+        .container{
+
+            width:420px;
+
+            padding:40px;
+
+            border-radius:20px;
+
+            background:
+            rgba(255,255,255,0.08);
+
+            backdrop-filter:blur(12px);
+
+            box-shadow:
+            0 8px 32px rgba(0,0,0,0.4);
+
+            text-align:center;
+
+            border:
+            1px solid rgba(255,255,255,0.1);
+
+            animation:fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn{
+
+            from{
+                opacity:0;
+                transform:translateY(30px);
+            }
+
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        h1{
+
+            color:white;
+
+            margin-bottom:15px;
+
+            font-size:32px;
+        }
+
+        p{
+
+            color:#cbd5e1;
+
+            margin-bottom:25px;
+
+            font-size:15px;
+        }
+
+        input[type=file]{
+
+            width:100%;
+
+            padding:12px;
+
+            border-radius:10px;
+
+            border:none;
+
+            background:#1e293b;
+
+            color:white;
+
+            margin-bottom:20px;
+
+            cursor:pointer;
+        }
+
+        button{
+
+            width:100%;
+
+            padding:14px;
+
+            border:none;
+
+            border-radius:12px;
+
+            background:
+            linear-gradient(
+            135deg,
+            #2563eb,
+            #7c3aed);
+
+            color:white;
+
+            font-size:18px;
+
+            cursor:pointer;
+
+            transition:0.3s;
+        }
+
+        button:hover{
+
+            transform:scale(1.05);
+
+            box-shadow:
+            0 0 20px rgba(124,58,237,0.6);
+        }
+
+        .result{
+
+            margin-top:25px;
+
+            font-size:28px;
+
+            font-weight:bold;
+
+            color:#22c55e;
+        }
+
+        .footer{
+
+            margin-top:20px;
+
+            color:#94a3b8;
+
+            font-size:13px;
+        }
+
+    </style>
+
 </head>
+
 <body>
 
-    <h1>Deepfake Detection System</h1>
+    <div class="container">
 
-    <form action="/predict" method="post" enctype="multipart/form-data">
+        <h1>Deepfake Detection AI</h1>
 
-        <input type="file" name="file">
+        <p>
+            Upload an image to detect
+            whether it is Real or Fake
+        </p>
 
-        <button type="submit">
-            Predict
-        </button>
+        <form action="/predict"
+              method="POST"
+              enctype="multipart/form-data">
 
-    </form>
+            <input type="file"
+                   name="file"
+                   required>
 
-    <h2>{{ result }}</h2>
+            <button type="submit">
+
+                Detect Now
+
+            </button>
+
+        </form>
+
+        <div class="result">
+
+            {{ result }}
+
+        </div>
+
+        <div class="footer">
+
+            Final Year AI Project
+
+        </div>
+
+    </div>
 
 </body>
-</html>
 
-    <h2>{{ result }}</h2>
-
-</body>
 </html>
